@@ -90,3 +90,41 @@ export const personalEvents = [
     description: "Graduated from high school and began my journey at Texas A&M University"
   }
 ];
+
+export const experience = [
+  {
+    company: "Hover",
+    role: "Solutions Engineer",
+    dates: "Present",
+    description: "integrations, product, engineer, API, developer advocacy.",
+    logo: "/assets/logos/hover.png",
+    // Dark wordmark → white so it reads on dark glass
+    imgClass: "w-[55%] object-contain brightness-0 invert",
+    href: "https://hover.to",
+  },
+  {
+    company: "Chaser",
+    role: "Founder",
+    dates: "2025 – Present",
+    description: "loyalty, management, and marketplace for nightlife.",
+    logo: "/assets/logos/chaser.jpg",
+    imgClass: "w-full h-full object-cover",
+    href: "https://getchaser.app",
+  },
+  {
+    company: "Dell Technologies",
+    role: "Software Engineer",
+    dates: "2025",
+    description: "supply chain modernization 0 -> 1 product. Designed, trained model, and owned full-stack development.",
+    logo: "/assets/logos/dell.jpg",
+    // Black JPG background → screen blend drops it so only the white mark shows
+    imgClass: "h-[180px] object-contain mix-blend-screen",
+  },
+];
+
+export const earlierExperience = [
+    { year: "2024", title: "B.S. Computer Engineering, cum laude", org: "Texas A&M University" },
+  { year: "2024", title: "Software Engineer Intern", org: "Dell Technologies" },
+  { year: "2023", title: "Product Design Intern", org: "Dell Technologies" },
+  { year: "2022", title: "Inside Systems / Sales Engineer Intern", org: "Poly (HP)" },
+];

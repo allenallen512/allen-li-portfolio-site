@@ -1,4 +1,5 @@
 import { useState } from "react";
+import SectionHeader from "../components/SectionHeader";
 import { Instagram, Linkedin, Send, Github } from "lucide-react";
 import emailjs from "@emailjs/browser";
 
@@ -43,20 +44,12 @@ const ContactSection = () => {
     }
   };
 
-  const inputStyle: React.CSSProperties = {
-    background: "rgba(255,255,255,0.06)",
-    border: "1px solid rgba(255,255,255,0.12)",
-    borderRadius: "10px",
-    color: "white",
-  };
 
   return (
     <section id="contact" className="min-h-screen text-white flex flex-col justify-center">
       <div className="container mx-auto px-4 sm:px-8 py-20 sm:py-24">
         <div className="max-w-4xl mx-auto">
-          <h1 className="font-hanson text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-8 sm:mb-12 text-center text-white">
-            Contact
-          </h1>
+          <SectionHeader title="Contact" />
 
           <div className="flex flex-col md:grid md:grid-cols-2 gap-8 md:gap-12">
             {/* Info Section */}
@@ -65,7 +58,7 @@ const ContactSection = () => {
                 <h2 className="font-hanson text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-white">
                   Let's Work Together
                 </h2>
-                <p className="text-base sm:text-lg leading-relaxed mb-6 sm:mb-8" style={{ color: "rgba(255,255,255,0.6)" }}>
+                <p className="text-base sm:text-lg leading-relaxed mb-6 sm:mb-8 text-white/70">
                   I'm always excited to collaborate on new projects and explore creative opportunities. Whether you have a
                   specific vision in mind or want to discuss possibilities, I'd love to hear from you.
                 </p>
@@ -73,40 +66,35 @@ const ContactSection = () => {
 
               <div className="space-y-4 sm:space-y-6">
                 <div>
-                  <h3 className="font-hanson text-lg sm:text-xl font-bold mb-2 text-white">Location</h3>
-                  <p style={{ color: "rgba(255,255,255,0.55)" }}>New York, NY</p>
+                  <h3 className="text-sm font-semibold uppercase tracking-wider mb-2 text-white/60">Location</h3>
+                  <p className="text-white/80">New York, NY</p>
                 </div>
 
                 <div>
-                  <h3 className="font-hanson text-lg sm:text-xl font-bold mb-2 text-white">Email</h3>
+                  <h3 className="text-sm font-semibold uppercase tracking-wider mb-2 text-white/60">Email</h3>
                   <a
                     href="mailto:allenli512@gmail.com"
-                    className="transition-colors hover:text-white"
-                    style={{ color: "rgba(255,255,255,0.55)" }}
+                    className="text-white/80 transition-colors hover:text-white"
                   >
                     allenli512@gmail.com
                   </a>
                 </div>
 
                 <div>
-                  <h3 className="font-hanson text-lg sm:text-xl font-bold mb-2 text-white">Social</h3>
-                  <div className="flex items-center space-x-6">
+                  <h3 className="text-sm font-semibold uppercase tracking-wider mb-2 text-white/60">Social</h3>
+                  <div className="flex items-center gap-3">
                     {[
-                      { href: "https://instagram.com/allenli512", icon: <Instagram size={28} /> },
-                      { href: "https://www.linkedin.com/in/allenli512", icon: <Linkedin size={28} /> },
-                      { href: "https://github.com/allenallen512", icon: <Github size={28} /> },
-                    ].map(({ href, icon }) => (
+                      { href: "https://instagram.com/allenli512", label: "Instagram", icon: <Instagram size={22} /> },
+                      { href: "https://www.linkedin.com/in/allenli512", label: "LinkedIn", icon: <Linkedin size={22} /> },
+                      { href: "https://github.com/allenallen512", label: "GitHub", icon: <Github size={22} /> },
+                    ].map(({ href, label, icon }) => (
                       <a
                         key={href}
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="transition-all duration-200 hover:scale-110 p-2 rounded-full"
-                        style={{
-                          color: "rgba(255,255,255,0.6)",
-                          background: "rgba(255,255,255,0.06)",
-                          border: "1px solid rgba(255,255,255,0.1)",
-                        }}
+                        aria-label={label}
+                        className="glass-control rounded-full p-3"
                       >
                         {icon}
                       </a>
@@ -118,17 +106,11 @@ const ContactSection = () => {
 
             {/* Form Section */}
             <div
-              className="p-6 sm:p-8 rounded-2xl"
-              style={{
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.1)",
-                backdropFilter: "blur(14px)",
-                WebkitBackdropFilter: "blur(14px)",
-              }}
+              className="glass p-6 sm:p-8"
             >
               <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
                 <div>
-                  <label htmlFor="name" className="block font-hanson text-sm font-bold mb-2 text-white/80">
+                  <label htmlFor="name" className="block text-sm font-medium mb-2 text-white/80">
                     Name *
                   </label>
                   <input
@@ -138,14 +120,13 @@ const ContactSection = () => {
                     value={formData.name}
                     onChange={handleInputChange}
                     required
-                    style={inputStyle}
-                    className="w-full px-4 py-3 focus:outline-none focus:ring-1 focus:ring-white/30 transition-all text-base placeholder:text-white/30"
+                    className="glass-control w-full px-4 py-3 text-base placeholder:text-white/40"
                     placeholder="Your name"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block font-hanson text-sm font-bold mb-2 text-white/80">
+                  <label htmlFor="email" className="block text-sm font-medium mb-2 text-white/80">
                     Email *
                   </label>
                   <input
@@ -155,14 +136,13 @@ const ContactSection = () => {
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    style={inputStyle}
-                    className="w-full px-4 py-3 focus:outline-none focus:ring-1 focus:ring-white/30 transition-all text-base placeholder:text-white/30"
+                    className="glass-control w-full px-4 py-3 text-base placeholder:text-white/40"
                     placeholder="your@email.com"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="subject" className="block font-hanson text-sm font-bold mb-2 text-white/80">
+                  <label htmlFor="subject" className="block text-sm font-medium mb-2 text-white/80">
                     Subject
                   </label>
                   <input
@@ -171,14 +151,13 @@ const ContactSection = () => {
                     name="subject"
                     value={formData.subject}
                     onChange={handleInputChange}
-                    style={inputStyle}
-                    className="w-full px-4 py-3 focus:outline-none focus:ring-1 focus:ring-white/30 transition-all text-base placeholder:text-white/30"
+                    className="glass-control w-full px-4 py-3 text-base placeholder:text-white/40"
                     placeholder="Project inquiry"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block font-hanson text-sm font-bold mb-2 text-white/80">
+                  <label htmlFor="message" className="block text-sm font-medium mb-2 text-white/80">
                     Message *
                   </label>
                   <textarea
@@ -188,8 +167,7 @@ const ContactSection = () => {
                     onChange={handleInputChange}
                     rows={5}
                     required
-                    style={inputStyle}
-                    className="w-full px-4 py-3 focus:outline-none focus:ring-1 focus:ring-white/30 transition-all resize-none text-base placeholder:text-white/30"
+                    className="glass-control w-full px-4 py-3 resize-none text-base placeholder:text-white/40"
                     placeholder="Tell me about your project..."
                   />
                 </div>
@@ -197,12 +175,7 @@ const ContactSection = () => {
                 <button
                   type="submit"
                   disabled={sending}
-                  className="w-full text-white font-hanson font-bold py-3 px-6 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-[1.02]"
-                  style={{
-                    background: "rgba(255,255,255,0.12)",
-                    border: "1px solid rgba(255,255,255,0.2)",
-                    backdropFilter: "blur(8px)",
-                  }}
+                  className="glass-control w-full font-semibold py-3 px-6 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Send size={18} />
                   {sending ? "Sending..." : "Send Message"}

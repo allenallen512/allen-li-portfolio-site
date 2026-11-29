@@ -1,33 +1,26 @@
 import { useEffect, useRef, useState } from "react";
 import WorkCard from "../components/WorkCard";
+import SectionHeader from "../components/SectionHeader";
 
-const caseStudies = [
+const works = [
   {
     id: 1,
-    title: "Chaser",
-    description:
-      "App designed to rewards users for being present in their local communities.",
-    image: "/images/chaser/chaser_logo.png",
-    tags: ["Mobile Development", "React Native", "Product Strategy"],
-    onLinkPress: "https://getchaser.app",
+    title: "Echelon",
+    description: "our writings on the theology behind chaser",
+    href: "https://www.getchaser.app/blog",
   },
   {
     id: 2,
     title: "Solar Tracker",
-    description:
-      "Weatherproof solar-powered irradiance forecasting & weather-data collection system powered by a Raspberry Pi, AWS, and customized ML. This project involves 3 repositories. I only have the LSTM model linked.",
+    description: "solar-powered irradiance forecasting on a Raspberry Pi with a custom ML model for trading",
     image: "/images/solarTracker/STlogo.png",
-    tags: ["Provisional Patent", "Machine Learning", "Embedded Systems", "2nd Place Capstone Expo"],
-    onLinkPress: "https://github.com/allenallen512/LSTM-Model",
   },
   {
     id: 3,
     title: "wndr haus",
-    description:
-      "Application designed for creatives to rent out local spaces for events, workshops, dispatches, and more.",
+    description: "a marketplace for creatives to rent local spaces for events.",
     image: "/images/haus/wndrhaussubmark.svg",
-    tags: ["React", "Supabase", "Product Strategy"],
-    onLinkPress: undefined,
+    invertImage: true,
   },
 ];
 
@@ -39,8 +32,8 @@ const WorksSection = () => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          caseStudies.forEach((_, i) => {
-            setTimeout(() => setVisibleCount(i + 1), i * 500);
+          works.forEach((_, i) => {
+            setTimeout(() => setVisibleCount(i + 1), i * 200);
           });
           observer.disconnect();
         }
@@ -52,62 +45,27 @@ const WorksSection = () => {
   }, []);
 
   return (
-    <section
-      id="works"
-      className="min-h-screen flex flex-col justify-center text-white"
-    >
-      <div className="container mx-auto px-4 py-16 sm:py-20">
+    <section id="works" className="text-white">
+      <div className="container mx-auto px-4 sm:px-8 py-16 sm:py-20">
         <div ref={sectionRef} className="max-w-6xl mx-auto">
-          <h2 className="font-hanson text-3xl md:text-4xl font-bold text-white mb-1">
-            Works
-          </h2>
-          <p
-            className="font-hanson text-xs mb-10 tracking-wide"
-            style={{ color: "rgba(255,255,255,0.35)" }}
-          >
-            A selection of projects I've been a part of.
-          </p>
+          <SectionHeader title="Works" subtitle="A selection of projects I've been a part of." />
 
-          {/* Desktop: equal-width row */}
-          <div className="hidden md:flex gap-6 items-stretch">
-            {caseStudies.map((study, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {works.map((work, i) => (
               <div
-                key={study.id}
-                className="flex-1"
+                key={work.id}
                 style={{
                   opacity: visibleCount > i ? 1 : 0,
-                  transform: visibleCount > i ? "translateY(0)" : "translateY(24px)",
-                  transition: "opacity 0.5s ease, transform 0.5s ease",
+                  transform: visibleCount > i ? "translateY(0)" : "translateY(16px)",
+                  transition: "opacity 0.4s ease, transform 0.4s ease",
                 }}
               >
                 <WorkCard
-                  image={study.image}
-                  title={study.title}
-                  description={study.description}
-                  tags={study.tags}
-                  onLinkPress={study.onLinkPress}
-                />
-              </div>
-            ))}
-          </div>
-
-          {/* Mobile: vertical list */}
-          <div className="flex flex-col gap-5 md:hidden">
-            {caseStudies.map((study, i) => (
-              <div
-                key={study.id}
-                style={{
-                  opacity: visibleCount > i ? 1 : 0,
-                  transform: visibleCount > i ? "translateY(0)" : "translateY(20px)",
-                  transition: "opacity 0.5s ease, transform 0.5s ease",
-                }}
-              >
-                <WorkCard
-                  image={study.image}
-                  title={study.title}
-                  description={study.description}
-                  tags={study.tags}
-                  onLinkPress={study.onLinkPress}
+                  image={work.image}
+                  title={work.title}
+                  description={work.description}
+                  href={work.href}
+                  invertImage={work.invertImage}
                 />
               </div>
             ))}
