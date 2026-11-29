@@ -1,4 +1,4 @@
-import { Carousel, CarouselContent, CarouselItem } from "./ui/carousel";
+// import { Carousel, CarouselContent, CarouselItem } from "./ui/carousel";
 
 const HeroSection = () => {
   const carouselItems = [
@@ -28,11 +28,11 @@ const HeroSection = () => {
             LI
           </h1>
           <p className="font-hanson text-lg md:text-xl text-white/90 mt-8 tracking-wide">
-            austin, tx | new york, ny
+            new york, ny
           </p>
         </div>
 
-        {/* Carousel */}
+        {/* Carousel (spinning words) — commented out
         <div className="w-full">
           <Carousel
             className="w-full"
@@ -56,6 +56,7 @@ const HeroSection = () => {
             </CarouselContent>
           </Carousel>
         </div>
+        */}
       </div>
     </section>
   );

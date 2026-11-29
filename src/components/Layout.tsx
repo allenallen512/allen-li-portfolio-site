@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import Navigation from "./Navigation";
 
 interface LayoutProps {
@@ -52,6 +52,38 @@ const ShimmerParticles = ({ opacity }: { opacity: number }) => {
   );
 };
 
+const CursorGlow = () => {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Skip touch devices — no cursor to follow
+    if (!window.matchMedia("(hover: hover)").matches) return;
+    const handleMove = (e: MouseEvent) => {
+      const el = ref.current;
+      if (!el) return;
+      el.style.opacity = "1";
+      el.style.background = `radial-gradient(250px circle at ${e.clientX}px ${e.clientY}px, rgba(255,255,255,0.08), transparent 70%)`;
+    };
+    const handleLeave = () => {
+      if (ref.current) ref.current.style.opacity = "0";
+    };
+    window.addEventListener("mousemove", handleMove, { passive: true });
+    document.documentElement.addEventListener("mouseleave", handleLeave);
+    return () => {
+      window.removeEventListener("mousemove", handleMove);
+      document.documentElement.removeEventListener("mouseleave", handleLeave);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className="fixed inset-0 pointer-events-none"
+      style={{ opacity: 0, transition: "opacity 0.4s ease", zIndex: 4 }}
+    />
+  );
+};
+
 const Layout = ({ children }: LayoutProps) => {
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -94,6 +126,7 @@ const Layout = ({ children }: LayoutProps) => {
         z-index 1 : permanent subtle tint (replaces the bg-black/20 on hero)
         z-index 2 : scroll-driven dark overlay (opacity 0→1 as user scrolls)
         z-index 3 : shimmer particles (appear once overlay is mostly opaque)
+        z-index 4 : cursor glow
         z-index 10: scrolling page content
         z-index 50: navigation
         ─────────────────────────────────────────────────────────────────────
@@ -122,6 +155,9 @@ const Layout = ({ children }: LayoutProps) => {
 
       {/* Shimmer particles */}
       <ShimmerParticles opacity={shimmerOpacity} />
+
+      {/* Soft glow that follows the cursor (z-index 4) */}
+      <CursorGlow />
 
       <Navigation scrollProgress={scrollProgress} />
 
