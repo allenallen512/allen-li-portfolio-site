@@ -1,73 +1,36 @@
-# Welcome to your Lovable project
+# Allen Li — Portfolio Site
 
-## Project info
-
-**URL**: https://lovable.dev/projects/71c8a9ae-3dc6-4d8e-8714-c41e12ba00ef
-
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/71c8a9ae-3dc6-4d8e-8714-c41e12ba00ef) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Vite + React + TypeScript + Tailwind. Hosted on Vercel.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev     # local dev server
 ```
 
-**Edit a file directly in GitHub**
+## Deploying to Vercel (CLI)
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+**One-time setup**
 
-**Use GitHub Codespaces**
+```sh
+npm i -g vercel   # install the CLI
+vercel login      # sign in
+vercel link       # connect this folder to the existing Vercel project
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+`vercel link` creates a `.vercel/` folder that stores the project ID and adds it to `.gitignore`. Don't commit it.
 
-## What technologies are used for this project?
+**Deploy**
 
-This project is built with:
+```sh
+npm run build     # optional: catch build errors locally first
+vercel            # preview deploy: gives you a private test URL
+vercel --prod     # production deploy: updates the live site
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Vercel detects Vite automatically (build `npm run build`, output `dist`), so no config file is needed.
 
-## How can I deploy this project?
+**Handy commands**
 
-Simply open [Lovable](https://lovable.dev/projects/71c8a9ae-3dc6-4d8e-8714-c41e12ba00ef) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+- `vercel ls`: list recent deployments
+- `vercel inspect <url> --logs`: view a deployment's build logs
+- `vercel rollback`: revert production to the previous deployment
