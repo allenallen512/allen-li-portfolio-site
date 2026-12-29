@@ -95,6 +95,10 @@
     @apply border-border;
   }
 
+  html {
+    @apply motion-safe:scroll-smooth;
+  }
+
   body {
     @apply bg-background text-foreground;
   }

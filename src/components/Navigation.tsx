@@ -38,10 +38,10 @@ const Navigation = ({ scrollProgress = 0 }: NavigationProps) => {
     return () => sectionObserver.disconnect();
   }, []);
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    setIsMenuOpen(false);
-  };
+  // Opening a link like /#works: the sections only exist once React has mounted, so jump there now.
+  useEffect(() => {
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  }, []);
 
   return (
     <header
@@ -55,12 +55,13 @@ const Navigation = ({ scrollProgress = 0 }: NavigationProps) => {
         <div className="flex items-center justify-between h-20 w-full">
           {/* Logo — swap to inverted version once past the hero */}
           <div className="pl-4 md:pl-8 flex items-center gap-4">
-            <img
-              src={onHero ? "/assets/personal-logo.png" : "/assets/inverted-logo.png"}
-              alt="Allen Li Logo"
-              className="h-20 w-20 md:h-28 md:w-28 object-contain cursor-pointer transition-opacity duration-300"
-              onClick={() => scrollTo("home")}
-            />
+            <a href="#home">
+              <img
+                src={onHero ? "/assets/personal-logo.png" : "/assets/inverted-logo.png"}
+                alt="Allen Li Logo"
+                className="h-20 w-20 md:h-28 md:w-28 object-contain transition-opacity duration-300"
+              />
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
@@ -77,15 +78,15 @@ const Navigation = ({ scrollProgress = 0 }: NavigationProps) => {
           <div className="hidden md:block pr-8">
             <nav className="flex space-x-8">
               {navItems.map((item) => (
-                <button
+                <a
                   key={item.id}
-                  onClick={() => scrollTo(item.id)}
+                  href={`#${item.id}`}
                   className={`font-hanson text-xl font-bold tracking-wide transition-all duration-300 hover:opacity-70 ${
                     activeSection === item.id ? "text-white" : "text-white/70"
                   }`}
                 >
                   {item.name}
-                </button>
+                </a>
               ))}
             </nav>
           </div>
@@ -96,15 +97,16 @@ const Navigation = ({ scrollProgress = 0 }: NavigationProps) => {
           <div className="md:hidden">
             <nav className="flex flex-col space-y-4 px-4 py-6 bg-black/80 backdrop-blur-md">
               {navItems.map((item) => (
-                <button
+                <a
                   key={item.id}
-                  onClick={() => scrollTo(item.id)}
-                  className={`font-hanson text-lg font-bold tracking-wide transition-all duration-300 hover:opacity-70 text-left ${
+                  href={`#${item.id}`}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`font-hanson text-lg font-bold tracking-wide transition-all duration-300 hover:opacity-70 ${
                     activeSection === item.id ? "text-white" : "text-white/70"
                   }`}
                 >
                   {item.name}
-                </button>
+                </a>
               ))}
             </nav>
           </div>

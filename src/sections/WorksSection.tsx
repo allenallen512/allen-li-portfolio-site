@@ -28,7 +28,7 @@ const WorksSection = () => {
   const { ref, visibleCount } = useStaggeredReveal(works.length, 200, 0.15);
 
   return (
-    <section id="works" className="text-white">
+    <section id="works" className="scroll-mt-8 sm:scroll-mt-4 text-white">
       <div className="container mx-auto px-4 sm:px-8 py-16 sm:py-20">
         <div ref={ref} className="max-w-6xl mx-auto">
           <SectionHeader title="Works" subtitle="A selection of projects I've been a part of." />
