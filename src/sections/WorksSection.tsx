@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useStaggeredReveal } from "@/hooks/use-staggered-reveal";
 import WorkCard from "../components/WorkCard";
 import SectionHeader from "../components/SectionHeader";
 
@@ -25,29 +25,12 @@ const works = [
 ];
 
 const WorksSection = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [visibleCount, setVisibleCount] = useState(0);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          works.forEach((_, i) => {
-            setTimeout(() => setVisibleCount(i + 1), i * 200);
-          });
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, visibleCount } = useStaggeredReveal(works.length, 200, 0.15);
 
   return (
     <section id="works" className="text-white">
       <div className="container mx-auto px-4 sm:px-8 py-16 sm:py-20">
-        <div ref={sectionRef} className="max-w-6xl mx-auto">
+        <div ref={ref} className="max-w-6xl mx-auto">
           <SectionHeader title="Works" subtitle="A selection of projects I've been a part of." />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

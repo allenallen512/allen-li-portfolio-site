@@ -22,9 +22,7 @@ const HeroSection = () => {
         {/* Name */}
         <div className="mb-16">
           <h1 className="font-hanson text-6xl md:text-8xl lg:text-9xl font-bold text-white leading-none tracking-wider">
-            ALLEN
-          </h1>
-          <h1 className="font-hanson text-6xl md:text-8xl lg:text-9xl font-bold text-white leading-none tracking-wider">
+            ALLEN <br />
             LI
           </h1>
           <p className="font-hanson text-lg md:text-xl text-white/90 mt-8 tracking-wide">
