@@ -1,30 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useStaggeredReveal } from "@/hooks/use-staggered-reveal";
 import { experience, earlierExperience } from "../data/aboutData";
 import SectionHeader from "./SectionHeader";
 
 const ExperienceSection = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [visibleCount, setVisibleCount] = useState(0);
-
-  // Same staggered fade-up as WorksSection
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          experience.forEach((_, i) => {
-            setTimeout(() => setVisibleCount(i + 1), i * 300);
-          });
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, visibleCount } = useStaggeredReveal(experience.length, 300, 0.1);
 
   return (
-    <div ref={sectionRef}>
+    <div ref={ref}>
       <SectionHeader title="Experience" subtitle="Building solutions for problems that matter." />
 
       <div className="flex flex-col gap-16 md:gap-24">
